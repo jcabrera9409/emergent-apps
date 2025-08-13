@@ -1,0 +1,182 @@
+/* Custom styles for the furniture store */
+
+:root {
+    --primary-color: #913797;
+    --primary-color-light: #b366b3;
+    --primary-color-dark: #732e73;
+    --accent-color: #c861d1;
+}
+
+/* Custom utility classes */
+.bg-primary {
+    background-color: var(--primary-color);
+}
+
+.bg-primary-light {
+    background-color: var(--primary-color-light);
+}
+
+.bg-primary-dark {
+    background-color: var(--primary-color-dark);
+}
+
+.text-primary {
+    color: var(--primary-color);
+}
+
+.text-primary-light {
+    color: var(--primary-color-light);
+}
+
+.text-primary-dark {
+    color: var(--primary-color-dark);
+}
+
+.border-primary {
+    border-color: var(--primary-color);
+}
+
+/* Hover states */
+.hover\:bg-primary-dark:hover {
+    background-color: var(--primary-color-dark);
+}
+
+.hover\:text-primary:hover {
+    color: var(--primary-color);
+}
+
+/* Banner section styling */
+.banner-section {
+    position: relative;
+    width: 100%;
+    height: 300px;
+    background-image: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), 
+                      url('https://images.unsplash.com/photo-1643902917449-98c7ef8c9685?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2NzR8MHwxfHNlYXJjaHwxfHxzaG93cm9vbXxlbnwwfHx8fDE3NTUwNTQyODl8MA&ixlib=rb-4.1.0&q=85');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    text-align: center;
+}
+
+.banner-section .breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    margin-bottom: 16px;
+}
+
+.banner-section h1 {
+    font-size: 3rem;
+    font-weight: bold;
+    margin-bottom: 16px;
+}
+
+.banner-section p {
+    font-size: 1.25rem;
+    max-width: 600px;
+}
+
+/* Dropdown menu styling */
+.dropdown:hover .dropdown-menu {
+    display: block;
+}
+
+.dropdown-menu {
+    animation: fadeIn 0.2s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Product card hover effects */
+.product-card {
+    transition: all 0.3s ease;
+}
+
+.product-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+}
+
+/* Carousel controls */
+.carousel-container {
+    position: relative;
+    overflow: hidden;
+}
+
+.carousel-track {
+    display: flex;
+    transition: transform 0.3s ease-in-out;
+}
+
+.carousel-slide {
+    min-width: 100%;
+    height: 250px;
+    object-fit: cover;
+}
+
+/* Material sample selection */
+.material-sample {
+    transition: all 0.2s ease;
+}
+
+.material-sample.active img {
+    border-color: var(--primary-color);
+}
+
+.material-sample:hover img {
+    border-color: var(--primary-color-light);
+}
+
+/* Page transitions */
+.page-content {
+    transition: opacity 0.3s ease-in-out;
+}
+
+/* Mobile responsive adjustments */
+@media (max-width: 768px) {
+    .banner-section h1 {
+        font-size: 2rem;
+    }
+    
+    .banner-section p {
+        font-size: 1rem;
+    }
+}
+
+/* Custom scrollbar */
+.custom-scrollbar::-webkit-scrollbar {
+    width: 6px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 3px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+    background: var(--primary-color);
+    border-radius: 3px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+    background: var(--primary-color-dark);
+}
+
+/* Loading animation */
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+}
+
+.loading {
+    animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}

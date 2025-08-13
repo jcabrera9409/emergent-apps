@@ -1,151 +1,675 @@
-<!doctype html>
-<html lang="en">
-    <head>
-        <meta charset="utf-8" />
-        <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <meta name="theme-color" content="#000000" />
-        <meta name="description" content="A product of emergent.sh" />
-        <!--
-      manifest.json provides metadata used when your web app is installed on a
-      user's mobile device or desktop. See https://developers.google.com/web/fundamentals/web-app-manifest/
-    -->
-        <!--
-      Notice the use of %PUBLIC_URL% in the tags above.
-      It will be replaced with the URL of the `public` folder during the build.
-      Only files inside the `public` folder can be referenced from the HTML.
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tienda Virtual de Muebles</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#913797',
+                        'primary-light': '#b366b3',
+                        'primary-dark': '#732e73',
+                        accent: '#c861d1'
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-gray-50">
 
-      Unlike "/favicon.ico" or "favicon.ico", "%PUBLIC_URL%/favicon.ico" will
-      work correctly both with client-side routing and a non-root public URL.
-      Learn how to configure a non-root public URL by running `npm run build`.
-    -->
-        <title>Emergent | Fullstack App</title>
-    </head>
-    <body>
-        <noscript>You need to enable JavaScript to run this app.</noscript>
-        <div id="root"></div>
-        <!--
-      This HTML file is a template.
-      If you open it directly in the browser, you will see an empty page.
+    <!-- Header -->
+    <header class="bg-white shadow-md sticky top-0 z-50">
+        <div class="container mx-auto px-4">
+            <div class="flex items-center justify-between h-16">
+                <!-- Logo -->
+                <a href="#" onclick="showPage('home')" class="flex items-center">
+                    <img src="http://68.183.100.186/assets/logo.png" alt="Logo" class="h-10" style="width: 84px; height: 40px;">
+                </a>
 
-      You can add webfonts, meta tags, or analytics to this file.
-      The build step will place the bundled scripts into the <body> tag.
+                <!-- Desktop Navigation -->
+                <div class="hidden lg:flex items-center space-x-8">
+                    <!-- Categories Dropdown -->
+                    <div class="relative dropdown">
+                        <button class="flex items-center space-x-1 text-gray-700 hover:text-primary transition-colors py-2 px-3 rounded">
+                            <span>Categorías</span>
+                            <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                            </svg>
+                        </button>
+                        <div class="absolute left-0 mt-2 w-56 bg-white rounded-md shadow-lg hidden dropdown-menu">
+                            <div class="py-1">
+                                <div class="relative group">
+                                    <a href="#" class="flex items-center justify-between px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">
+                                        Sala
+                                        <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                                        </svg>
+                                    </a>
+                                    <div class="absolute left-full top-0 w-48 bg-white rounded-md shadow-lg hidden group-hover:block">
+                                        <div class="py-1">
+                                            <a href="#" onclick="filterByCategory('Sala', 'Sofás')" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">Sofás</a>
+                                            <a href="#" onclick="filterByCategory('Sala', 'Mesas de Centro')" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">Mesas de Centro</a>
+                                            <a href="#" onclick="filterByCategory('Sala', 'Estantes')" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">Estantes</a>
+                                            <a href="#" onclick="filterByCategory('Sala', 'Sillones')" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">Sillones</a>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="relative group">
+                                    <a href="#" class="flex items-center justify-between px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">
+                                        Comedor
+                                        <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                                        </svg>
+                                    </a>
+                                    <div class="absolute left-full top-0 w-48 bg-white rounded-md shadow-lg hidden group-hover:block">
+                                        <div class="py-1">
+                                            <a href="#" onclick="filterByCategory('Comedor', 'Mesas')" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">Mesas</a>
+                                            <a href="#" onclick="filterByCategory('Comedor', 'Sillas')" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">Sillas</a>
+                                            <a href="#" onclick="filterByCategory('Comedor', 'Vitrinas')" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">Vitrinas</a>
+                                            <a href="#" onclick="filterByCategory('Comedor', 'Aparadores')" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">Aparadores</a>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="relative group">
+                                    <a href="#" class="flex items-center justify-between px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">
+                                        Dormitorio
+                                        <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                                        </svg>
+                                    </a>
+                                    <div class="absolute left-full top-0 w-48 bg-white rounded-md shadow-lg hidden group-hover:block">
+                                        <div class="py-1">
+                                            <a href="#" onclick="filterByCategory('Dormitorio', 'Camas')" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">Camas</a>
+                                            <a href="#" onclick="filterByCategory('Dormitorio', 'Closets')" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">Closets</a>
+                                            <a href="#" onclick="filterByCategory('Dormitorio', 'Mesas de Noche')" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">Mesas de Noche</a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
 
-      To begin the development, run `npm start` or `yarn start`.
-      To create a production bundle, use `npm run build` or `yarn build`.
-    -->
-        <a
-            id="emergent-badge"
-            target="_blank"
-            href="https://app.emergent.sh/?utm_source=emergent-badge"
-            style="
-                display: flex !important;
-                align-items: center !important;
-                position: fixed !important;
-                bottom: 20px;
-                right: 20px;
-                text-decoration: none;
-                padding: 6px 10px;
-                font-family: -apple-system, BlinkMacSystemFont,
-                    &quot;Segoe UI&quot;, Roboto, Oxygen, Ubuntu, Cantarell,
-                    &quot;Open Sans&quot;, &quot;Helvetica Neue&quot;,
-                    sans-serif !important;
-                font-size: 12px !important;
-                z-index: 9999 !important;
-                box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15) !important;
-                border-radius: 8px !important;
-                background-color: #ffffff !important;
-                border: 1px solid rgba(255, 255, 255, 0.25) !important;
-            "
-        >
-            <div
-                style="display: flex; flex-direction: row; align-items: center"
-            >
-                <img
-                    style="width: 20px; height: 20px; margin-right: 8px"
-                    src="https://avatars.githubusercontent.com/in/1201222?s=120&u=2686cf91179bbafbc7a71bfbc43004cf9ae1acea&v=4"
-                />
-                <p
-                    style="
-                        color: #000000;
-                        font-family: -apple-system, BlinkMacSystemFont,
-                            &quot;Segoe UI&quot;, Roboto, Oxygen, Ubuntu,
-                            Cantarell, &quot;Open Sans&quot;,
-                            &quot;Helvetica Neue&quot;, sans-serif !important;
-                        font-size: 12px !important;
-                        align-items: center;
-                        margin-bottom: 0;
-                    "
-                >
-                    Made with Emergent
-                </p>
+                    <!-- Navigation Links -->
+                    <a href="#" onclick="showPage('conocenos')" class="text-gray-700 hover:text-primary transition-colors">Conocenos</a>
+                    <a href="#" onclick="showPage('servicios')" class="text-gray-700 hover:text-primary transition-colors">Servicios</a>
+                    <a href="#" onclick="showPage('blog')" class="text-gray-700 hover:text-primary transition-colors">Blog</a>
+                    <a href="#" onclick="showPage('contacto')" class="text-gray-700 hover:text-primary transition-colors">Contacto</a>
+                    <a href="#" onclick="showPage('tienda')" class="text-gray-700 hover:text-primary transition-colors">Tienda</a>
+                    <a href="#" onclick="showPage('catalogo')" class="text-gray-700 hover:text-primary transition-colors">Catálogo</a>
+                </div>
+
+                <!-- Cart Icon -->
+                <div class="flex items-center">
+                    <button onclick="openCart()" class="relative p-2 text-gray-700 hover:text-primary transition-colors">
+                        <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4m0 0L7 13m0 0l-1.68 8.32A2 2 0 0013.32 23h1.36a2 2 0 001.95-1.68L18 13M7 13v6a2 2 0 002 2h6a2 2 0 002-2v-6"></path>
+                        </svg>
+                        <span id="cart-badge" class="absolute -top-1 -right-1 bg-red-500 text-white rounded-full h-5 w-5 flex items-center justify-center text-xs hidden">0</span>
+                    </button>
+
+                    <!-- Mobile Menu Button -->
+                    <button id="mobile-menu-btn" class="lg:hidden ml-2 p-2">
+                        <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                        </svg>
+                    </button>
+                </div>
             </div>
-        </a>
-        <script>
-            !(function (t, e) {
-                var o, n, p, r;
-                e.__SV ||
-                    ((window.posthog = e),
-                    (e._i = []),
-                    (e.init = function (i, s, a) {
-                        function g(t, e) {
-                            var o = e.split(".");
-                            2 == o.length && ((t = t[o[0]]), (e = o[1])),
-                                (t[e] = function () {
-                                    t.push(
-                                        [e].concat(
-                                            Array.prototype.slice.call(
-                                                arguments,
-                                                0,
-                                            ),
-                                        ),
-                                    );
-                                });
-                        }
-                        ((p = t.createElement("script")).type =
-                            "text/javascript"),
-                            (p.crossOrigin = "anonymous"),
-                            (p.async = !0),
-                            (p.src =
-                                s.api_host.replace(
-                                    ".i.posthog.com",
-                                    "-assets.i.posthog.com",
-                                ) + "/static/array.js"),
-                            (r =
-                                t.getElementsByTagName(
-                                    "script",
-                                )[0]).parentNode.insertBefore(p, r);
-                        var u = e;
-                        for (
-                            void 0 !== a ? (u = e[a] = []) : (a = "posthog"),
-                                u.people = u.people || [],
-                                u.toString = function (t) {
-                                    var e = "posthog";
-                                    return (
-                                        "posthog" !== a && (e += "." + a),
-                                        t || (e += " (stub)"),
-                                        e
-                                    );
-                                },
-                                u.people.toString = function () {
-                                    return u.toString(1) + ".people (stub)";
-                                },
-                                o =
-                                    "init me ws ys ps bs capture je Di ks register register_once register_for_session unregister unregister_for_session Ps getFeatureFlag getFeatureFlagPayload isFeatureEnabled reloadFeatureFlags updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures on onFeatureFlags onSurveysLoaded onSessionId getSurveys getActiveMatchingSurveys renderSurvey canRenderSurvey canRenderSurveyAsync identify setPersonProperties group resetGroups setPersonPropertiesForFlags resetPersonPropertiesForFlags setGroupPropertiesForFlags resetGroupPropertiesForFlags reset get_distinct_id getGroups get_session_id get_session_replay_url alias set_config startSessionRecording stopSessionRecording sessionRecordingStarted captureException loadToolbar get_property getSessionProperty Es $s createPersonProfile Is opt_in_capturing opt_out_capturing has_opted_in_capturing has_opted_out_capturing clear_opt_in_out_capturing Ss debug xs getPageViewId captureTraceFeedback captureTraceMetric".split(
-                                        " ",
-                                    ),
-                                n = 0;
-                            n < o.length;
-                            n++
-                        )
-                            g(u, o[n]);
-                        e._i.push([i, s, a]);
-                    }),
-                    (e.__SV = 1));
-            })(document, window.posthog || []);
-            posthog.init("phc_yJW1VjHGGwmCbbrtczfqqNxgBDbhlhOWcdzcIJEOTFE", {
-                api_host: "https://us.i.posthog.com",
-                person_profiles: "identified_only", // or 'always' to create profiles for anonymous users as well
-            });
-        </script>
-    </body>
+
+            <!-- Mobile Menu -->
+            <div id="mobile-menu" class="lg:hidden border-t bg-white py-4 hidden">
+                <div class="space-y-2">
+                    <a href="#" onclick="showPage('conocenos')" class="block px-4 py-2 text-gray-700 hover:text-primary hover:bg-gray-50">Conocenos</a>
+                    <a href="#" onclick="showPage('servicios')" class="block px-4 py-2 text-gray-700 hover:text-primary hover:bg-gray-50">Servicios</a>
+                    <a href="#" onclick="showPage('blog')" class="block px-4 py-2 text-gray-700 hover:text-primary hover:bg-gray-50">Blog</a>
+                    <a href="#" onclick="showPage('contacto')" class="block px-4 py-2 text-gray-700 hover:text-primary hover:bg-gray-50">Contacto</a>
+                    <a href="#" onclick="showPage('tienda')" class="block px-4 py-2 text-gray-700 hover:text-primary hover:bg-gray-50">Tienda</a>
+                    <a href="#" onclick="showPage('catalogo')" class="block px-4 py-2 text-gray-700 hover:text-primary hover:bg-gray-50">Catálogo</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main id="main-content">
+        <!-- Home Page -->
+        <div id="home-page" class="page-content">
+            <div class="min-h-screen flex items-center justify-center bg-gradient-to-br from-primary-light to-primary">
+                <div class="text-center text-white">
+                    <h1 class="text-5xl font-bold mb-4">Bienvenido a Nuestra Tienda</h1>
+                    <p class="text-xl mb-8">Descubre los mejores muebles para tu hogar</p>
+                    <button onclick="showPage('tienda')" class="bg-white text-primary px-8 py-3 rounded-lg font-semibold hover:bg-gray-100 transition-colors">
+                        Ver Tienda
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Conocenos Page -->
+        <div id="conocenos-page" class="page-content hidden">
+            <div class="banner-section">
+                <div class="breadcrumb">
+                    <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path>
+                    </svg>
+                    <span>Home > Productos</span>
+                </div>
+                <h1>Banner Productos</h1>
+                <p>Lo mejor de mueblería en nuestra tienda</p>
+            </div>
+            
+            <div class="container mx-auto px-4 py-12">
+                <div class="max-w-4xl mx-auto">
+                    <h2 class="text-3xl font-bold text-primary mb-8">Conócenos</h2>
+                    <div class="grid md:grid-cols-2 gap-8">
+                        <div>
+                            <h3 class="text-xl font-semibold mb-4">Nuestra Historia</h3>
+                            <p class="text-gray-700 mb-4">
+                                Somos una empresa familiar con más de 20 años de experiencia en el diseño y fabricación de muebles de alta calidad.
+                            </p>
+                            <p class="text-gray-700">
+                                Nos especializamos en crear piezas únicas que combinan funcionalidad, durabilidad y estética para transformar tu hogar.
+                            </p>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-semibold mb-4">Nuestros Valores</h3>
+                            <ul class="space-y-2 text-gray-700">
+                                <li>• Calidad en cada detalle</li>
+                                <li>• Diseño innovador</li>
+                                <li>• Compromiso con el cliente</li>
+                                <li>• Sostenibilidad ambiental</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Servicios Page -->
+        <div id="servicios-page" class="page-content hidden">
+            <div class="banner-section">
+                <div class="breadcrumb">
+                    <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path>
+                    </svg>
+                    <span>Home > Productos</span>
+                </div>
+                <h1>Banner Productos</h1>
+                <p>Lo mejor de mueblería en nuestra tienda</p>
+            </div>
+            
+            <div class="container mx-auto px-4 py-12">
+                <div class="max-w-4xl mx-auto">
+                    <h2 class="text-3xl font-bold text-primary mb-8">Nuestros Servicios</h2>
+                    <div class="grid md:grid-cols-3 gap-8">
+                        <div class="text-center">
+                            <div class="bg-primary-light rounded-full w-16 h-16 flex items-center justify-center mx-auto mb-4">
+                                <svg class="h-8 w-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path>
+                                </svg>
+                            </div>
+                            <h3 class="font-semibold mb-2">Diseño Personalizado</h3>
+                            <p class="text-gray-600 text-sm">Creamos muebles únicos según tus necesidades y espacios.</p>
+                        </div>
+                        <div class="text-center">
+                            <div class="bg-primary-light rounded-full w-16 h-16 flex items-center justify-center mx-auto mb-4">
+                                <svg class="h-8 w-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"></path>
+                                </svg>
+                            </div>
+                            <h3 class="font-semibold mb-2">Entrega a Domicilio</h3>
+                            <p class="text-gray-600 text-sm">Llevamos tus muebles directamente a tu hogar con cuidado.</p>
+                        </div>
+                        <div class="text-center">
+                            <div class="bg-primary-light rounded-full w-16 h-16 flex items-center justify-center mx-auto mb-4">
+                                <svg class="h-8 w-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path>
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                                </svg>
+                            </div>
+                            <h3 class="font-semibold mb-2">Instalación</h3>
+                            <p class="text-gray-600 text-sm">Servicio profesional de armado e instalación incluido.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Blog Page -->
+        <div id="blog-page" class="page-content hidden">
+            <div class="banner-section">
+                <div class="breadcrumb">
+                    <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path>
+                    </svg>
+                    <span>Home > Productos</span>
+                </div>
+                <h1>Banner Productos</h1>
+                <p>Lo mejor de mueblería en nuestra tienda</p>
+            </div>
+            
+            <div class="container mx-auto px-4 py-12">
+                <div class="max-w-4xl mx-auto">
+                    <h2 class="text-3xl font-bold text-primary mb-8">Blog</h2>
+                    <div class="grid md:grid-cols-2 gap-8">
+                        <article class="bg-white rounded-lg shadow-md overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1524758631624-e2822e304c36" alt="Blog post" class="w-full h-48 object-cover">
+                            <div class="p-6">
+                                <h3 class="font-semibold text-lg mb-2">Tendencias en Decoración 2025</h3>
+                                <p class="text-gray-600 text-sm mb-4">Descubre las últimas tendencias en decoración y cómo aplicarlas en tu hogar.</p>
+                                <span class="text-primary text-sm">Leer más →</span>
+                            </div>
+                        </article>
+                        <article class="bg-white rounded-lg shadow-md overflow-hidden">
+                            <img src="https://images.pexels.com/photos/276528/pexels-photo-276528.jpeg" alt="Blog post" class="w-full h-48 object-cover">
+                            <div class="p-6">
+                                <h3 class="font-semibold text-lg mb-2">Cómo elegir el sofá perfecto</h3>
+                                <p class="text-gray-600 text-sm mb-4">Guía completa para seleccionar el sofá ideal para tu sala de estar.</p>
+                                <span class="text-primary text-sm">Leer más →</span>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Contacto Page -->
+        <div id="contacto-page" class="page-content hidden">
+            <div class="banner-section">
+                <div class="breadcrumb">
+                    <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path>
+                    </svg>
+                    <span>Home > Productos</span>
+                </div>
+                <h1>Banner Productos</h1>
+                <p>Lo mejor de mueblería en nuestra tienda</p>
+            </div>
+            
+            <div class="container mx-auto px-4 py-12">
+                <div class="max-w-4xl mx-auto">
+                    <h2 class="text-3xl font-bold text-primary mb-8">Contacto</h2>
+                    <div class="grid md:grid-cols-2 gap-8">
+                        <div>
+                            <h3 class="text-xl font-semibold mb-4">Información de Contacto</h3>
+                            <div class="space-y-4">
+                                <div class="flex items-center space-x-3">
+                                    <svg class="h-5 w-5 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path>
+                                    </svg>
+                                    <span>+1 (555) 123-4567</span>
+                                </div>
+                                <div class="flex items-center space-x-3">
+                                    <svg class="h-5 w-5 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 4.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+                                    </svg>
+                                    <span>info@muebleria.com</span>
+                                </div>
+                                <div class="flex items-center space-x-3">
+                                    <svg class="h-5 w-5 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                                    </svg>
+                                    <span>Av. Principal 123, Ciudad</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-semibold mb-4">Envíanos un Mensaje</h3>
+                            <form class="space-y-4">
+                                <input type="text" placeholder="Nombre" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary">
+                                <input type="email" placeholder="Email" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary">
+                                <textarea placeholder="Mensaje" rows="4" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary"></textarea>
+                                <button type="submit" class="w-full bg-primary text-white py-2 px-4 rounded-md hover:bg-primary-dark transition-colors">
+                                    Enviar Mensaje
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tienda Page -->
+        <div id="tienda-page" class="page-content hidden">
+            <div class="banner-section">
+                <div class="breadcrumb">
+                    <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path>
+                    </svg>
+                    <span>Home > Productos</span>
+                </div>
+                <h1>Banner Productos</h1>
+                <p>Lo mejor de mueblería en nuestra tienda</p>
+            </div>
+            
+            <div class="container mx-auto px-4 py-8">
+                <div class="grid lg:grid-cols-4 gap-8">
+                    <!-- Sidebar Filters -->
+                    <div class="lg:col-span-1">
+                        <div class="bg-white rounded-lg shadow-sm p-6 sticky top-24">
+                            <!-- Search -->
+                            <div class="mb-6">
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Buscar</label>
+                                <div class="relative">
+                                    <svg class="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                                    </svg>
+                                    <input 
+                                        type="text" 
+                                        id="search-input"
+                                        placeholder="Buscar productos..." 
+                                        class="w-full pl-10 pr-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary"
+                                        oninput="filterProducts()"
+                                    >
+                                </div>
+                            </div>
+
+                            <!-- Categories Tree -->
+                            <div>
+                                <h3 class="font-medium text-gray-900 mb-4">Categorías</h3>
+                                <div class="space-y-2" id="sidebar-categories">
+                                    <!-- Will be populated by JavaScript -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Products Grid -->
+                    <div class="lg:col-span-3">
+                        <!-- Products Header -->
+                        <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-6 bg-white rounded-lg shadow-sm p-4">
+                            <p id="results-count" class="text-gray-600 mb-4 sm:mb-0">
+                                Mostrando 1 - 7 de 10 resultados
+                            </p>
+                            
+                            <select id="sort-select" onchange="sortProducts()" class="w-64 px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary">
+                                <option value="default">Orden Por Defecto</option>
+                                <option value="price-desc">Ordenar de Mayor a Menor Precio</option>
+                                <option value="price-asc">Ordenar de Menor a Mayor Precio</option>
+                            </select>
+                        </div>
+
+                        <!-- Products Grid -->
+                        <div id="products-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6 mb-8">
+                            <!-- Products will be populated by JavaScript -->
+                        </div>
+
+                        <!-- Pagination -->
+                        <div id="pagination" class="flex justify-center space-x-2">
+                            <!-- Pagination will be populated by JavaScript -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Catalogo Page -->
+        <div id="catalogo-page" class="page-content hidden">
+            <div class="banner-section">
+                <div class="breadcrumb">
+                    <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path>
+                    </svg>
+                    <span>Home > Productos</span>
+                </div>
+                <h1>Banner Productos</h1>
+                <p>Lo mejor de mueblería en nuestra tienda</p>
+            </div>
+            
+            <div class="container mx-auto px-4 py-12">
+                <div class="max-w-4xl mx-auto text-center">
+                    <h2 class="text-3xl font-bold text-primary mb-8">Catálogo</h2>
+                    <p class="text-gray-700 mb-8">Explora nuestro catálogo completo de productos</p>
+                    <button onclick="showPage('tienda')" class="bg-primary text-white px-8 py-3 rounded-lg font-semibold hover:bg-primary-dark transition-colors">
+                        Ver Productos
+                    </button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Product Modal -->
+    <div id="product-modal" class="fixed inset-0 bg-black bg-opacity-50 hidden z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-lg max-w-4xl w-full max-h-[90vh] overflow-y-auto">
+            <div class="p-6">
+                <div class="flex justify-between items-center mb-6">
+                    <h2 id="modal-title" class="text-2xl font-bold text-primary"></h2>
+                    <button onclick="closeProductModal()" class="text-gray-500 hover:text-gray-700">
+                        <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                        </svg>
+                    </button>
+                </div>
+                
+                <div class="grid md:grid-cols-2 gap-6">
+                    <!-- Image Carousel -->
+                    <div class="space-y-4">
+                        <div class="relative overflow-hidden rounded-lg bg-gray-100">
+                            <div id="modal-carousel" class="flex transition-transform duration-300 ease-in-out">
+                                <!-- Images will be populated by JavaScript -->
+                            </div>
+                            
+                            <!-- Carousel Controls -->
+                            <button id="modal-prev-btn" onclick="previousModalImage()" class="absolute left-2 top-1/2 transform -translate-y-1/2 bg-black bg-opacity-50 text-white rounded-full w-10 h-10 flex items-center justify-center hover:bg-opacity-70 transition-colors">
+                                ‹
+                            </button>
+                            <button id="modal-next-btn" onclick="nextModalImage()" class="absolute right-2 top-1/2 transform -translate-y-1/2 bg-black bg-opacity-50 text-white rounded-full w-10 h-10 flex items-center justify-center hover:bg-opacity-70 transition-colors">
+                                ›
+                            </button>
+
+                            <!-- Discount Badge -->
+                            <div id="modal-discount" class="absolute top-4 left-4 bg-red-500 text-white px-2 py-1 rounded text-sm hidden">
+                                -20%
+                            </div>
+                        </div>
+
+                        <!-- Image Thumbnails -->
+                        <div id="modal-thumbnails" class="flex space-x-2 overflow-x-auto">
+                            <!-- Thumbnails will be populated by JavaScript -->
+                        </div>
+                    </div>
+
+                    <!-- Product Details -->
+                    <div class="space-y-6">
+                        <!-- Pricing -->
+                        <div id="modal-pricing" class="space-y-2">
+                            <!-- Pricing will be populated by JavaScript -->
+                        </div>
+
+                        <!-- Description -->
+                        <div>
+                            <p id="modal-description" class="text-gray-700 leading-relaxed"></p>
+                        </div>
+
+                        <!-- Material -->
+                        <div>
+                            <p class="font-medium text-gray-900 mb-2">Material: Tapiz Babilonia</p>
+                            <div class="flex items-center space-x-2">
+                                <span class="text-sm text-gray-600">Plata</span>
+                                <img src="https://i.pinimg.com/736x/13/71/87/1371876be3ec817432f56676e1804891.jpg" alt="Material" class="w-8 h-8 rounded object-cover border">
+                            </div>
+                        </div>
+
+                        <!-- Quantity and Add to Cart -->
+                        <div class="space-y-4">
+                            <div class="flex items-center space-x-4">
+                                <span class="font-medium">Cantidad:</span>
+                                <div class="flex items-center space-x-2">
+                                    <button onclick="decreaseQuantity()" class="border border-gray-300 rounded px-3 py-1 hover:bg-gray-100">-</button>
+                                    <input id="modal-quantity" type="number" value="1" min="1" class="w-16 text-center border border-gray-300 rounded px-2 py-1">
+                                    <button onclick="increaseQuantity()" class="border border-gray-300 rounded px-3 py-1 hover:bg-gray-100">+</button>
+                                </div>
+                            </div>
+
+                            <button onclick="addToCartFromModal()" class="w-full bg-primary hover:bg-primary-dark text-white font-medium py-3 rounded-lg transition-colors">
+                                <svg class="h-5 w-5 inline mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4m0 0L7 13m0 0l-1.68 8.32A2 2 0 0013.32 23h1.36a2 2 0 001.95-1.68L18 13M7 13v6a2 2 0 002 2h6a2 2 0 002-2v-6"></path>
+                                </svg>
+                                Añadir al carrito
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cart Modal -->
+    <div id="cart-modal" class="fixed inset-0 bg-black bg-opacity-50 hidden z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-lg max-w-2xl w-full max-h-[80vh] overflow-y-auto">
+            <div class="p-6">
+                <div class="flex justify-between items-center mb-6">
+                    <h2 class="text-2xl font-bold text-primary">Carrito de Compras</h2>
+                    <button onclick="closeCart()" class="text-gray-500 hover:text-gray-700">
+                        <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                        </svg>
+                    </button>
+                </div>
+
+                <div id="cart-content">
+                    <!-- Cart content will be populated by JavaScript -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Product Detail Page Modal -->
+    <div id="product-detail-modal" class="fixed inset-0 bg-black bg-opacity-50 hidden z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-lg max-w-6xl w-full max-h-[90vh] overflow-y-auto">
+            <div class="p-6">
+                <div class="flex justify-between items-center mb-6">
+                    <h2 id="detail-modal-title" class="text-2xl font-bold text-primary"></h2>
+                    <button onclick="closeProductDetail()" class="text-gray-500 hover:text-gray-700">
+                        <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                        </svg>
+                    </button>
+                </div>
+                
+                <!-- Banner for product detail -->
+                <div class="banner-section mb-6">
+                    <div class="breadcrumb">
+                        <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path>
+                        </svg>
+                        <span>Home > Productos</span>
+                    </div>
+                    <h1>Banner Productos</h1>
+                    <p>Lo mejor de mueblería en nuestra tienda</p>
+                </div>
+                
+                <div class="grid md:grid-cols-2 gap-8">
+                    <!-- Product Images -->
+                    <div>
+                        <div class="relative overflow-hidden rounded-lg bg-gray-100 mb-4">
+                            <div id="detail-carousel" class="flex transition-transform duration-300 ease-in-out">
+                                <!-- Images will be populated by JavaScript -->
+                            </div>
+                            <button onclick="previousDetailImage()" class="absolute left-2 top-1/2 transform -translate-y-1/2 bg-black bg-opacity-50 text-white rounded-full w-10 h-10 flex items-center justify-center hover:bg-opacity-70 transition-colors">‹</button>
+                            <button onclick="nextDetailImage()" class="absolute right-2 top-1/2 transform -translate-y-1/2 bg-black bg-opacity-50 text-white rounded-full w-10 h-10 flex items-center justify-center hover:bg-opacity-70 transition-colors">›</button>
+                        </div>
+                        <div id="detail-thumbnails" class="flex space-x-2 overflow-x-auto">
+                            <!-- Thumbnails will be populated by JavaScript -->
+                        </div>
+                    </div>
+
+                    <!-- Product Info -->
+                    <div class="space-y-6">
+                        <div>
+                            <h1 id="detail-title" class="text-3xl font-bold text-gray-900 mb-4"></h1>
+                            <div id="detail-pricing" class="mb-4"></div>
+                        </div>
+
+                        <div>
+                            <h3 class="font-semibold text-lg mb-2">Descripción</h3>
+                            <p id="detail-description" class="text-gray-700 mb-4"></p>
+                        </div>
+
+                        <div>
+                            <h3 class="font-semibold text-lg mb-2">Descripción Técnica</h3>
+                            <p id="detail-technical" class="text-gray-600 text-sm mb-4"></p>
+                        </div>
+
+                        <!-- Material Selection -->
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Material:</label>
+                            <select id="material-select" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary mb-4">
+                                <option value="tapiz-babilonia">Tapiz Babilonia</option>
+                                <option value="cuero-premium">Cuero Premium</option>
+                            </select>
+                            
+                            <!-- Material Samples -->
+                            <div class="flex space-x-2 mb-4">
+                                <button class="material-sample active" data-color="rojo" onclick="selectMaterialSample(this, 'rojo')">
+                                    <img src="https://i.pinimg.com/736x/13/71/87/1371876be3ec817432f56676e1804891.jpg" alt="Rojo" class="w-12 h-12 rounded border-2 border-primary">
+                                </button>
+                                <button class="material-sample" data-color="trigo" onclick="selectMaterialSample(this, 'trigo')">
+                                    <img src="https://i.pinimg.com/736x/13/71/87/1371876be3ec817432f56676e1804891.jpg" alt="Trigo" class="w-12 h-12 rounded border-2 border-gray-300">
+                                </button>
+                                <button class="material-sample" data-color="celeste" onclick="selectMaterialSample(this, 'celeste')">
+                                    <img src="https://i.pinimg.com/736x/13/71/87/1371876be3ec817432f56676e1804891.jpg" alt="Celeste" class="w-12 h-12 rounded border-2 border-gray-300">
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Quantity and Add to Cart -->
+                        <div class="space-y-4">
+                            <div class="flex items-center space-x-4">
+                                <span class="font-medium">Cantidad:</span>
+                                <div class="flex items-center space-x-2">
+                                    <button onclick="decreaseDetailQuantity()" class="border border-gray-300 rounded px-3 py-1 hover:bg-gray-100">-</button>
+                                    <input id="detail-quantity" type="number" value="1" min="1" class="w-16 text-center border border-gray-300 rounded px-2 py-1">
+                                    <button onclick="increaseDetailQuantity()" class="border border-gray-300 rounded px-3 py-1 hover:bg-gray-100">+</button>
+                                </div>
+                            </div>
+
+                            <button onclick="addToCartFromDetail()" class="w-full bg-primary hover:bg-primary-dark text-white font-medium py-3 rounded-lg transition-colors">
+                                <svg class="h-5 w-5 inline mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4m0 0L7 13m0 0l-1.68 8.32A2 2 0 0013.32 23h1.36a2 2 0 001.95-1.68L18 13M7 13v6a2 2 0 002 2h6a2 2 0 002-2v-6"></path>
+                                </svg>
+                                Añadir al carrito
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cart Page Modal -->
+    <div id="cart-page-modal" class="fixed inset-0 bg-black bg-opacity-50 hidden z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-lg max-w-4xl w-full max-h-[90vh] overflow-y-auto">
+            <div class="p-6">
+                <div class="flex justify-between items-center mb-6">
+                    <h2 class="text-2xl font-bold text-primary">Ver Carrito</h2>
+                    <button onclick="closeCartPage()" class="text-gray-500 hover:text-gray-700">
+                        <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                        </svg>
+                    </button>
+                </div>
+
+                <div id="cart-page-content">
+                    <!-- Cart page content will be populated by JavaScript -->
+                </div>
+
+                <div class="mt-6 flex justify-end">
+                    <button onclick="showCheckout()" class="bg-primary hover:bg-primary-dark text-white px-8 py-3 rounded-lg font-semibold transition-colors">
+                        Realizar Contrato
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
 </html>
